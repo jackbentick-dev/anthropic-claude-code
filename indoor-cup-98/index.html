@@ -80,16 +80,16 @@ footer{color:var(--mut);font-size:14px;padding-bottom:28px}
    <div class="opt"><span>HALF LENGTH</span><div class="seg" data-o="len"><button data-v="120">2 MIN</button><button data-v="240">4 MIN</button><button data-v="360">6 MIN</button></div></div>
    <div class="opt"><span>SKILL</span><div class="seg" data-o="diff"><button data-v="amateur">AMATEUR</button><button data-v="pro">PRO</button><button data-v="world">WORLD CLASS</button></div></div>
    <button class="btn" id="go">KICK OFF</button>
-   <div class="hint">You are Brazil (yellow). Arrows move · X pass · C shoot (hold) · Z lob · Shift sprint</div>
+   <div class="hint">You are Brazil (yellow). Arrows move · S pass · D shoot (hold) · A lob · Shift sprint</div>
   </div></div>
   <div class="ov" id="pause" hidden><div class="mc"><h2>PAUSED</h2><div class="row"><button class="btn" id="resume">RESUME</button><button class="btn alt" id="restart">RESTART</button><button class="btn alt" id="quit">MENU</button></div><div class="hint">M toggles sound</div></div></div>
   <div class="ov" id="brk" hidden><div class="mc"><h2 id="bt">HALF TIME</h2><div class="big" id="bs"></div><div id="bw" class="hint"></div><table class="st" id="stt"></table><div class="row" id="bb"></div></div></div>
  </div></div>
  <ul class="keys">
-  <li><b>Move</b><kbd>←↑↓→</kbd><kbd>WASD</kbd></li>
-  <li><b>Pass</b><kbd>X</kbd><kbd>J</kbd><span>without the ball: switch player</span></li>
-  <li><b>Shoot</b><kbd>C</kbd><kbd>K</kbd><span>hold for power, aim with ↑↓; without the ball: slide tackle</span></li>
-  <li><b>Lob</b><kbd>Z</kbd><kbd>L</kbd><span>without the ball: tackle</span></li>
+  <li><b>Move</b><kbd>←↑↓→</kbd></li>
+  <li><b>Pass</b><kbd>S</kbd><kbd>X</kbd><span>without the ball: switch player</span></li>
+  <li><b>Shoot</b><kbd>D</kbd><kbd>C</kbd><span>hold for power, aim with ↑↓; without the ball: slide tackle</span></li>
+  <li><b>Lob</b><kbd>A</kbd><kbd>Z</kbd><span>without the ball: tackle</span></li>
   <li><b>Sprint</b><kbd>Shift</kbd><kbd>Space</kbd></li>
   <li><b>Pause, sound</b><kbd>P</kbd><kbd>Esc</kbd><kbd>M</kbd></li>
   <li><b>Gamepad</b><span>stick, A pass, B shoot, X lob, RT sprint, Start pause</span></li>
@@ -152,8 +152,8 @@ addEventListener('keydown',e=>{if(state!=='menu'&&GK.has(e.code))e.preventDefaul
 addEventListener('keyup',e=>keys.delete(e.code));
 addEventListener('blur',()=>keys.clear());
 function pollInput(){const k=c=>keys.has(c)||hit.has(c);
- let mx=(k('ArrowRight')||k('KeyD')?1:0)-(k('ArrowLeft')||k('KeyA')?1:0),my=(k('ArrowDown')||k('KeyS')?1:0)-(k('ArrowUp')||k('KeyW')?1:0);
- let pass=k('KeyX')||k('KeyJ')||tch.pass,shoot=k('KeyC')||k('KeyK')||tch.shoot,lob=k('KeyZ')||k('KeyL')||tch.lob,sprint=k('ShiftLeft')||k('ShiftRight')||k('Space')||tch.sprint,start=false;
+ let mx=(k('ArrowRight')?1:0)-(k('ArrowLeft')?1:0),my=(k('ArrowDown')?1:0)-(k('ArrowUp')?1:0);
+ let pass=k('KeyS')||k('KeyX')||tch.pass,shoot=k('KeyD')||k('KeyC')||tch.shoot,lob=k('KeyA')||k('KeyZ')||tch.lob,sprint=k('ShiftLeft')||k('ShiftRight')||k('Space')||tch.sprint,start=false;
  if(hyp(tch.mx,tch.my)>.15){mx=tch.mx;my=tch.my}
  const gp=navigator.getGamepads?[...navigator.getGamepads()].find(g=>g):null;
  if(gp){const ax=gp.axes[0]||0,ay=gp.axes[1]||0;if(hyp(ax,ay)>.25){mx=ax;my=ay}const b=i=>gp.buttons[i]&&gp.buttons[i].pressed;
@@ -465,7 +465,7 @@ makePlayers();placeKickoff(BRA);state='menu';syncMenu();
 let last=performance.now(),acc=0;
 function frame(now){const dt=Math.min(.1,(now-last)/1000);last=now;acc+=dt;let n=0;while(acc>=1/60&&n<6){acc-=1/60;tick(1/60);n++}if(n===6)acc=0;render();requestAnimationFrame(frame)}
 (document.fonts&&document.fonts.load?document.fonts.load(`8px ${FONT}`).catch(()=>{}):Promise.resolve()).then(()=>requestAnimationFrame(frame));
-window.__ic={get state(){return state},ball,get players(){return players},BRA,FRA,get clock(){return clock},set clock(v){clock=v}};
+window.__ic={get state(){return state},ball,get players(){return players},BRA,FRA,get clock(){return clock},set clock(v){clock=v},get ctrl(){return ctrl}};
 }
 </script>
 </body></html>
